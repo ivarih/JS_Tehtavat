@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiskelijaravintolat</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <h1>Suomen opiskelijaravintolat</h1>
+</header>
+
+<main class="container">
+    <section aria-labelledby="restaurants-heading">
+        <h2 id="restaurants-heading">Ravintolat</h2>
+
+        <!-- Kaupunkisuodatin ja lähimmän ravintolan nappi samassa rivissä ylhäällä -->
+        <div class="filter-container" style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+            <div>
+                <label for="city-filter"><strong>Suodata kaupungin mukaan: </strong></label>
+                <select id="city-filter" style="padding: 6px 10px; border-radius: 4px; border: 1px solid #ccc;">
+                    <option value="">Kaikki kaupungit</option>
+                </select>
+            </div>
+            <button type="button" id="nearest-btn" style="padding: 6px 12px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer;">Etsi lähin ravintola</button>
+        </div>
+
+        <p id="status-message">Ladataan ravintoloita...</p>
+
+        <table id="restaurant-table">
+            <thead>
+            <tr>
+                <th>Nimi</th>
+                <th>Kaupunki</th>
+                <th>Osoite</th>
+                <th>Yritys</th>
+            </tr>
+            </thead>
+            <tbody id="restaurant-tbody">
+            <!-- Ravintolat lisätään tähän JavaScriptillä -->
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<!-- Modaali ruokalistan näyttämiseen -->
+<dialog id="menu-modal">
+    <div class="modal-header">
+        <h2 id="modal-restaurant-name">Ravintolan nimi</h2>
+        <button type="button" id="close-modal-btn">Sulje</button>
+    </div>
+    <p id="modal-restaurant-info"></p>
+
+    <div class="menu-controls">
+        <button type="button" id="daily-menu-btn">Päivän ruokalista</button>
+        <button type="button" id="weekly-menu-btn">Viikon ruokalista</button>
+    </div>
+
+    <div id="menu-content">
+        <!-- Ruokalista tulee tähän -->
+    </div>
+</dialog>
+</body>
+</html>
